@@ -1,0 +1,371 @@
+/* ==========================================================================
+   1. Base Viewport Locking & Desktop / Mobile Framing
+   ========================================================================== */
+html,
+body {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.desktop-backdrop {
+  background-color: #192030;
+  background-image: radial-gradient(circle at 50% 45%, #192030 0%, #131824 100%);
+}
+
+.game-shell {
+  background-color: #070B14;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(6, 182, 212, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.08) 0%, transparent 48%),
+    linear-gradient(180deg, #070B14 0%, #090E1B 100%);
+}
+
+/* ==========================================================================
+   2. Scoreboard & Reserved Red Module Surfaces
+   ========================================================================== */
+.scoreboard-surface {
+  background-color: rgba(17, 24, 39, 0.9);
+  border-color: #334155;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.scoreboard-divider {
+  background-color: #334155;
+}
+
+.reserved-red-box {
+  background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+  border-color: rgba(248, 113, 113, 0.55);
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.14),
+    inset 0 -8px 18px rgba(69, 10, 10, 0.45),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   3. Inward-Curving Battle Arena Wings & Repeated Geometric Patterns
+   ========================================================================== */
+.arena-wing-left {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.16) 0%, rgba(6, 182, 212, 0.04) 100%);
+  clip-path: polygon(
+    0% 4%,
+    16.34% 8.6%,
+    30.96% 13.2%,
+    43.86% 17.8%,
+    55.04% 22.4%,
+    64.5% 27%,
+    72.24% 31.6%,
+    78.26% 36.2%,
+    82.56% 40.8%,
+    85.14% 45.4%,
+    86% 50%,
+    85.14% 54.6%,
+    82.56% 59.2%,
+    78.26% 63.8%,
+    72.24% 68.4%,
+    64.5% 73%,
+    55.04% 77.6%,
+    43.86% 82.2%,
+    30.96% 86.8%,
+    16.34% 91.4%,
+    0% 96%
+  );
+}
+
+.arena-wing-right {
+  background: linear-gradient(270deg, rgba(168, 85, 247, 0.16) 0%, rgba(168, 85, 247, 0.04) 100%);
+  clip-path: polygon(
+    100% 4%,
+    83.66% 8.6%,
+    69.04% 13.2%,
+    56.14% 17.8%,
+    44.96% 22.4%,
+    35.5% 27%,
+    27.76% 31.6%,
+    21.74% 36.2%,
+    17.44% 40.8%,
+    14.86% 45.4%,
+    14% 50%,
+    14.86% 54.6%,
+    17.44% 59.2%,
+    21.74% 63.8%,
+    27.76% 68.4%,
+    35.5% 73%,
+    44.96% 77.6%,
+    56.14% 82.2%,
+    69.04% 86.8%,
+    83.66% 91.4%,
+    100% 96%
+  );
+}
+
+.wing-pattern-circles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='8.5' fill='none' stroke='%2306B6D4' stroke-opacity='0.22' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 26px 26px;
+  background-position: center;
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+
+.wing-pattern-boxes {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Crect x='5' y='5' width='16' height='16' rx='2' fill='none' stroke='%23A855F7' stroke-opacity='0.22' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 26px 26px;
+  background-position: center;
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+
+.wing-curve-stroke {
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.35));
+}
+
+.arena-wing-right .wing-curve-stroke {
+  filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.35));
+}
+
+/* ==========================================================================
+   4. Choice Icons, Buttons & Neon Glows
+   ========================================================================== */
+.player-glow {
+  color: #22D3EE;
+  filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.65));
+}
+
+.computer-glow {
+  color: #C084FC;
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.65));
+}
+
+.choice-btn {
+  touch-action: manipulation;
+  transition:
+    transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.75);
+  background-color: rgba(15, 23, 42, 0.98);
+  box-shadow:
+    0 0 18px rgba(6, 182, 212, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.choice-btn.is-active {
+  border-color: #22D3EE;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.45);
+}
+
+.choice-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   5. Center Splash Theme Variants & Cloud Lightning Glows
+   ========================================================================== */
+.splash-badge {
+  will-change: transform, opacity, filter;
+}
+
+.splash-badge.splash-win {
+  color: #ECFDF5;
+  --lightning-glow: rgba(16, 185, 129, 0.92);
+  --lightning-core: rgba(167, 243, 208, 0.95);
+  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.85));
+}
+
+.splash-badge.splash-win .splash-cloud-layer {
+  color: #10B981;
+}
+
+.splash-badge.splash-win .splash-label {
+  text-shadow: 0 2px 10px rgba(6, 78, 59, 0.95), 0 0 16px rgba(167, 243, 208, 0.9);
+}
+
+.splash-badge.splash-lose {
+  color: #FFF1F2;
+  --lightning-glow: rgba(244, 63, 94, 0.92);
+  --lightning-core: rgba(253, 164, 175, 0.95);
+  filter: drop-shadow(0 0 18px rgba(244, 63, 94, 0.85));
+}
+
+.splash-badge.splash-lose .splash-cloud-layer {
+  color: #F43F5E;
+}
+
+.splash-badge.splash-lose .splash-label {
+  text-shadow: 0 2px 10px rgba(136, 19, 55, 0.95), 0 0 16px rgba(253, 164, 175, 0.9);
+}
+
+.splash-badge.splash-draw {
+  color: #FFFBEB;
+  filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.75));
+}
+
+.splash-badge.splash-draw .splash-cloud-layer {
+  color: #F59E0B;
+}
+
+.splash-badge.splash-draw .splash-label {
+  text-shadow: 0 2px 10px rgba(120, 53, 15, 0.9), 0 0 14px rgba(253, 230, 138, 0.75);
+}
+
+.cloud-lightning-bolt {
+  stroke: #FFFFFF;
+  filter: drop-shadow(0 0 6px var(--lightning-core, #FFFFFF));
+  animation: svgBoltCrack 260ms steps(2, end) 2;
+}
+
+/* ==========================================================================
+   6. Custom Keyframe Animations
+   ========================================================================== */
+@keyframes springMoveReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.32) rotate(-10deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes splashBurstIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.14) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cloudLightningFlicker {
+  0%, 100% {
+    filter: drop-shadow(0 0 16px var(--lightning-glow));
+  }
+  18% {
+    filter: brightness(1.75) drop-shadow(0 0 28px var(--lightning-core)) drop-shadow(0 0 42px var(--lightning-glow));
+  }
+  34% {
+    filter: brightness(1.05) drop-shadow(0 0 14px var(--lightning-glow));
+  }
+  52% {
+    filter: brightness(1.9) drop-shadow(0 0 32px #FFFFFF) drop-shadow(0 0 46px var(--lightning-glow));
+  }
+  70% {
+    filter: brightness(1.15) drop-shadow(0 0 18px var(--lightning-glow));
+  }
+}
+
+@keyframes svgBoltCrack {
+  0% {
+    opacity: 0;
+    stroke-width: 3.2;
+  }
+  35% {
+    opacity: 1;
+    stroke-width: 2.6;
+  }
+  65% {
+    opacity: 0.35;
+    stroke-width: 1.8;
+  }
+  100% {
+    opacity: 1;
+    stroke-width: 2.2;
+  }
+}
+
+@keyframes wingAnticipatePulse {
+  0%, 100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.85);
+    transform: scale(1.015);
+  }
+}
+
+@keyframes wingRevealFlash {
+  0% {
+    filter: brightness(2.1);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.38);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes idleReadyFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-4px) scale(1);
+    opacity: 0.85;
+  }
+}
+
+.animate-move-reveal {
+  animation: springMoveReveal 380ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-splash-in {
+  animation: splashBurstIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.splash-badge.splash-win.animate-splash-in,
+.splash-badge.splash-lose.animate-splash-in {
+  animation:
+    splashBurstIn 420ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+    cloudLightningFlicker 520ms ease-out forwards;
+}
+
+.wing-anticipate .wing-pattern {
+  animation: wingAnticipatePulse 160ms ease-in-out infinite;
+}
+
+.wing-anticipate .choice-stage {
+  animation: wingAnticipatePulse 160ms ease-in-out infinite;
+}
+
+.wing-reveal-pulse .wing-pattern {
+  animation: wingRevealFlash 450ms ease-out forwards;
+}
+
+.animate-score-pop {
+  animation: scorePop 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-idle-ready {
+  animation: idleReadyFloat 2.6s ease-in-out infinite;
+}

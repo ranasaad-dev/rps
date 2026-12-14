@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cosmic Rock Paper Scissors</title>
+    <script src="tailwind.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="desktop-backdrop m-0 p-0 min-h-[100dvh] w-screen overflow-hidden flex items-center justify-center select-none antialiased text-slate-100">
+  <!-- Responsive Mobile-First / Desktop-Framed Game Shell -->
+  <main
+    id="game-shell"
+    class="game-shell relative flex flex-col justify-between w-screen h-[100dvh] overflow-hidden rounded-none border-0 sm:w-[420px] sm:h-[min(94dvh,820px)] sm:rounded-[2rem] sm:border sm:border-slate-700/70 sm:shadow-[0_20px_70px_rgba(0,0,0,0.75)]"
+    aria-label="Rock Paper Scissors Game"
+  >
+    <!-- Layer 0: Upward Starfield Canvas -->
+    <canvas id="starfield-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+    <!-- Layer 1: Top Scoreboard Header -->
+    <header class="scoreboard-surface relative z-10 rounded-2xl mx-4 mt-4 shrink-0 border border-slate-700/80 backdrop-blur-sm">
+      <div class="grid grid-cols-2 items-center py-3 px-2 relative">
+        <!-- Player Score -->
+        <div class="flex flex-col items-center justify-center">
+          <span class="text-[11px] font-semibold tracking-widest uppercase text-cyan-400">PLAYER</span>
+          <span id="player-score" class="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums" aria-live="polite">0</span>
+        </div>
+
+        <!-- Vertical 1px Divider -->
+        <div class="scoreboard-divider absolute left-1/2 top-2.5 bottom-2.5 w-px -translate-x-1/2" aria-hidden="true"></div>
+
+        <!-- Computer Score -->
+        <div class="flex flex-col items-center justify-center">
+          <span class="text-[11px] font-semibold tracking-widest uppercase text-purple-400">COMPUTER</span>
+          <span id="computer-score" class="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums" aria-live="polite">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Layer 2: Middle Curved Battle Arena -->
+    <section id="arena" class="relative z-10 flex-1 my-3 w-full flex items-center justify-between overflow-hidden" aria-label="Battle Arena">
+      <!-- Left Curved Wing: Player Selection Zone -->
+      <div id="player-wing" class="arena-wing arena-wing-left relative h-full w-1/2 flex items-center justify-start">
+        <div class="wing-pattern wing-pattern-circles absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <svg class="wing-curve-stroke absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 4 Q 172 50 0 96" fill="none" stroke="#06B6D4" stroke-width="1.75" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="relative z-10 w-[72%] pl-3 flex flex-col items-center justify-center">
+          <div id="player-choice-display" class="choice-stage player-glow flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24" aria-label="Player selected move"></div>
+        </div>
+      </div>
+
+      <!-- Right Curved Wing: Computer Selection Zone -->
+      <div id="computer-wing" class="arena-wing arena-wing-right relative h-full w-1/2 flex items-center justify-end">
+        <div class="wing-pattern wing-pattern-boxes absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <svg class="wing-curve-stroke absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 100 4 Q -72 50 100 96" fill="none" stroke="#A855F7" stroke-width="1.75" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="relative z-10 w-[72%] pr-3 flex flex-col items-center justify-center">
+          <div id="computer-choice-display" class="choice-stage computer-glow flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24" aria-label="Computer selected move"></div>
+        </div>
+      </div>
+
+      <!-- Center Energy Splash Particle Canvas + Cloud Burst Badge -->
+      <div class="absolute inset-0 pointer-events-none flex items-center justify-center z-20">
+        <canvas id="splash-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+        <div id="splash-badge" class="splash-badge relative flex items-center justify-center w-48 h-28 opacity-0 scale-50" role="status" aria-live="assertive">
+          <div id="splash-cloud-svg" class="splash-cloud-layer absolute inset-0 flex items-center justify-center" aria-hidden="true"></div>
+          <span id="splash-text" class="splash-label relative z-10 text-xl sm:text-2xl font-black tracking-tight uppercase drop-shadow-md"></span>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- Layer 3: Lower Control & Reserved Red Box Section -->
+    <section class="relative z-10 px-4 pb-4 shrink-0" aria-label="Controls and Reserved Module">
+      <div class="grid grid-cols-12 gap-3 items-stretch">
+        <!-- Left Area (col-span-9): Blank Crimson Red Module Box -->
+        <div class="reserved-red-box col-span-9 rounded-2xl border shadow-inner" aria-hidden="true"></div>
+
+        <!-- Right Area (col-span-3): Choice Button Stack -->
+        <div class="col-span-3 flex flex-col gap-3" role="group" aria-label="Choose Rock, Paper, or Scissors">
+          <button
+            type="button"
+            data-choice="rock"
+            aria-label="Choose Rock (Shortcut: 1 or R)"
+            class="choice-btn aspect-square w-full bg-slate-900/90 border border-slate-700 rounded-2xl flex items-center justify-center text-slate-100 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            <span class="choice-btn-icon w-8 h-8 sm:w-9 sm:h-9 pointer-events-none"></span>
+          </button>
+
+          <button
+            type="button"
+            data-choice="paper"
+            aria-label="Choose Paper (Shortcut: 2 or P)"
+            class="choice-btn aspect-square w-full bg-slate-900/90 border border-slate-700 rounded-2xl flex items-center justify-center text-slate-100 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            <span class="choice-btn-icon w-8 h-8 sm:w-9 sm:h-9 pointer-events-none"></span>
+          </button>
+
+          <button
+            type="button"
+            data-choice="scissors"
+            aria-label="Choose Scissors (Shortcut: 3 or S)"
+            class="choice-btn aspect-square w-full bg-slate-900/90 border border-slate-700 rounded-2xl flex items-center justify-center text-slate-100 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            <span class="choice-btn-icon w-8 h-8 sm:w-9 sm:h-9 pointer-events-none"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
