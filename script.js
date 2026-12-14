@@ -632,9 +632,10 @@ const SvgIconRenderer = {
    4. GAME STATE & INPUT CONTROLLER
    ========================================================================== */
 class RockPaperScissorsController {
-  constructor(starfieldEngine, splashEngine) {
+  constructor(starfieldEngine, splashEngine, audioEngine = null) {
     this.starfield = starfieldEngine;
     this.splash = splashEngine;
+    this.audio = audioEngine;
 
     this.choices = ['rock', 'paper', 'scissors'];
     this.winMap = {
@@ -789,6 +790,9 @@ class RockPaperScissorsController {
     };
 
     this.splash.burst(outcome);
+    if (this.audio) {
+      this.audio.playOutcome(outcome);
+    }
     this.splashCloudEl.innerHTML = SvgIconRenderer.getSplashCloudMarkup(outcome);
 
     this.splashTextEl.textContent = labels[outcome];
@@ -819,5 +823,6 @@ document.addEventListener('DOMContentLoaded', () => {
   starfieldEngine.start();
 
   const splashEngine = new EnergySplashEngine(splashCanvas, arenaEl);
-  new RockPaperScissorsController(starfieldEngine, splashEngine);
+  const audioEngine = typeof GameAudioEngine !== 'undefined' ? new GameAudioEngine() : null;
+  new RockPaperScissorsController(starfieldEngine, splashEngine, audioEngine);
 });

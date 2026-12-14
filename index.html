@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Cosmic Rock Paper Scissors</title>
-    <script src="tailwind.js"></script>
+  <script src="tailwind.js"></script>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="watch-style.css" />
+  <script src="audio.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="desktop-backdrop m-0 p-0 min-h-[100dvh] w-screen overflow-hidden flex items-center justify-center select-none antialiased text-slate-100">
@@ -30,11 +32,22 @@
         <!-- Vertical 1px Divider -->
         <div class="scoreboard-divider absolute left-1/2 top-2.5 bottom-2.5 w-px -translate-x-1/2" aria-hidden="true"></div>
 
-        <!-- Computer Score -->
-        <div class="flex flex-col items-center justify-center">
-          <span class="text-[11px] font-semibold tracking-widest uppercase text-purple-400">COMPUTER</span>
-          <span id="computer-score" class="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums" aria-live="polite">0</span>
-        </div>
+<!-- Computer Score -->
+     <div class="flex flex-col items-center justify-center">
+       <span class="text-[11px] font-semibold tracking-widest uppercase text-purple-400">COMPUTER</span>
+       <span id="computer-score" class="mt-0.5 text-3xl font-extrabold tracking-tight text-white tabular-nums" aria-live="polite">0</span>
+     </div>
+
+     <!-- Audio Mute / Unmute Toggle -->
+     <button
+       type="button"
+       id="audio-toggle-btn"
+       aria-label="Toggle Sound and Music (Shortcut: M)"
+       aria-pressed="false"
+       title="Toggle Sound & Music (M)"
+       class="absolute right-2.5 top-2.5 w-7 h-7 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center text-slate-300 hover:text-cyan-300 hover:border-cyan-400/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+     ></button>
+
       </div>
     </header>
 
@@ -71,14 +84,101 @@
           <span id="splash-text" class="splash-label relative z-10 text-xl sm:text-2xl font-black tracking-tight uppercase drop-shadow-md"></span>
         </div>
       </div>
-      
     </section>
 
-    <!-- Layer 3: Lower Control & Reserved Red Box Section -->
+    <!-- Layer 3: Lower Control & Pokétch Digital Clock Section -->
     <section class="relative z-10 px-4 pb-4 shrink-0" aria-label="Controls and Reserved Module">
       <div class="grid grid-cols-12 gap-3 items-stretch">
-        <!-- Left Area (col-span-9): Blank Crimson Red Module Box -->
-        <div class="reserved-red-box col-span-9 rounded-2xl border shadow-inner" aria-hidden="true"></div>
+        <!-- Left Area (col-span-9): Pokétch-Style Digital Clock Module -->
+        <div class="poketch-watch col-span-9 rounded-2xl p-2 flex items-center gap-2 border-2 border-slate-950 shadow-inner select-none" role="region" aria-label="Pokétch Digital Clock">
+          <!-- Monochrome Olive-Green LCD Screen -->
+          <div class="poketch-lcd flex-1 h-full rounded-lg relative overflow-hidden flex flex-col justify-between">
+            <!-- Glass Sheen & Scanline Overlay -->
+            <div class="poketch-lcd-overlay pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+            <!-- Main 7-Segment Digital Clock Area -->
+            <div class="poketch-clock-area flex-1 flex items-center justify-center px-2 relative z-10">
+              <div id="poketch-h1" class="poketch-digit" aria-hidden="true">
+                <span class="seg seg-a"></span>
+                <span class="seg seg-b"></span>
+                <span class="seg seg-c"></span>
+                <span class="seg seg-d"></span>
+                <span class="seg seg-e"></span>
+                <span class="seg seg-f"></span>
+                <span class="seg seg-g"></span>
+              </div>
+
+              <div id="poketch-h2" class="poketch-digit" aria-hidden="true">
+                <span class="seg seg-a"></span>
+                <span class="seg seg-b"></span>
+                <span class="seg seg-c"></span>
+                <span class="seg seg-d"></span>
+                <span class="seg seg-e"></span>
+                <span class="seg seg-f"></span>
+                <span class="seg seg-g"></span>
+              </div>
+
+              <div class="poketch-colon" aria-hidden="true">
+                <span class="poketch-colon-dot"></span>
+                <span class="poketch-colon-dot"></span>
+              </div>
+
+              <div id="poketch-m1" class="poketch-digit" aria-hidden="true">
+                <span class="seg seg-a"></span>
+                <span class="seg seg-b"></span>
+                <span class="seg seg-c"></span>
+                <span class="seg seg-d"></span>
+                <span class="seg seg-e"></span>
+                <span class="seg seg-f"></span>
+                <span class="seg seg-g"></span>
+              </div>
+
+              <div id="poketch-m2" class="poketch-digit" aria-hidden="true">
+                <span class="seg seg-a"></span>
+                <span class="seg seg-b"></span>
+                <span class="seg seg-c"></span>
+                <span class="seg seg-d"></span>
+                <span class="seg seg-e"></span>
+                <span class="seg seg-f"></span>
+                <span class="seg seg-g"></span>
+              </div>
+            </div>
+
+            <!-- Bottom Ground Line & Corner Pixel Silhouette -->
+            <div class="poketch-ground-bar relative z-10 w-full h-4 shrink-0" aria-hidden="true">
+              <svg class="poketch-mascot" viewBox="0 0 18 16" shape-rendering="crispEdges" fill="currentColor">
+                <rect x="2" y="0" width="2" height="2" />
+                <rect x="3" y="2" width="2" height="3" />
+                <rect x="14" y="0" width="2" height="2" />
+                <rect x="13" y="2" width="2" height="3" />
+                <rect x="4" y="5" width="10" height="2" />
+                <rect x="3" y="7" width="12" height="4" />
+                <rect x="4" y="11" width="10" height="2" />
+                <rect x="5" y="13" width="8" height="2" />
+                <rect x="4" y="15" width="3" height="1" />
+                <rect x="11" y="15" width="3" height="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right-Side Dual Hardware Capsule Buttons -->
+          <div class="poketch-controls w-7 sm:w-8 h-full py-1 flex flex-col justify-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              id="poketch-btn-prev"
+              class="poketch-btn"
+              aria-label="Previous Watch App"
+              data-watch-nav="prev"
+            ></button>
+            <button
+              type="button"
+              id="poketch-btn-next"
+              class="poketch-btn"
+              aria-label="Next Watch App"
+              data-watch-nav="next"
+            ></button>
+          </div>
+        </div>
 
         <!-- Right Area (col-span-3): Choice Button Stack -->
         <div class="col-span-3 flex flex-col gap-3" role="group" aria-label="Choose Rock, Paper, or Scissors">
@@ -112,5 +212,6 @@
       </div>
     </section>
   </main>
+  <script src="watch-script.js" defer></script>
 </body>
 </html>
